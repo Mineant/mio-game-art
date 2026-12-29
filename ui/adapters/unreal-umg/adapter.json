@@ -1,0 +1,15 @@
+{
+  "contract": 1,
+  "id": "unreal-umg",
+  "target": {"engine": "Unreal", "ui": "UMG", "testedVersions": ["5.9.0"]},
+  "entry": "adapter.py",
+  "core": "MioUMG/Source/MioEditor/MioUMGCommandlet.cpp",
+  "transport": "Win64 Unreal Editor commandlet in a C++ project",
+  "verified": ["probe", "plan", "create", "apply", "save", "inspect", "verify"],
+  "limits": [
+    "New WBP assets only. Existing assets are read back, never overwritten.",
+    "Fixed design canvas inside a ScaleBox. Axis-aligned, top-left offsets.",
+    "No Slate generation, gameplay binding, packaging or automatic rollback."
+  ],
+  "evidence": ["../../references/unreal.md"]
+}
