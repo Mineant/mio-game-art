@@ -8,6 +8,18 @@
 
 [Try the interactive demo](https://mineant.github.io/mio-game-art/) · [繁體中文](README.zh-Hant.md) · [Skill instructions](SKILL.md)
 
+## Elowen’s satchel · Unity case study
+
+| Original ImageGen concept | Editable Unity uGUI recreation |
+|:---:|:---:|
+| [![Original fantasy inventory](docs/elowen/concept.png)](docs/elowen/concept.png) | [![Rebuilt Unity inventory](docs/elowen/unity.png)](docs/elowen/unity.png) |
+
+[Switch between the Unity captures](https://mineant.github.io/mio-game-art/#elowen) to see six potions removed and replaced with twelve amethysts. The agent used the [hybrid workflow](ui/hybrid.md) to build a shared slot prefab. The character, equipment and item art are separate from the backplate. The game world is omitted.
+
+| Filled | Removed | Replaced |
+|:---:|:---:|:---:|
+| ![Six potions](docs/elowen/filled.png) | ![First slot empty](docs/elowen/empty.png) | ![Twelve amethysts](docs/elowen/replaced.png) |
+
 ## Start with one slot
 
 A potion, its quantity and a gold rim can look like one image. Remove the potion and the empty slot should still work. Mio Game Art uses that change of state to decide which layers need to be separate.

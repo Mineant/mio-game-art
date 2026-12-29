@@ -6,7 +6,7 @@
 <title>Mio Game Art · Editable game UI and art direction</title>
 <meta name="description" content="A skill for AI coding agents. Turn a game screenshot into editable layers, check the art in context and test the states players see.">
 <link rel="icon" href="flask.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><a href="./" class="brand"><img src="flask.svg" width="34" height="34" alt="">Mio Game Art</a>
@@ -16,7 +16,7 @@
 <div class="pitch"><small>GAME ART · AGENT SKILL</small>
 <h1>Build the UI<br>beneath the <em>art.</em></h1>
 <p>Give your coding agent a screenshot. Mio Game Art helps it separate artwork, text and controls, then test them in your game.</p>
-<div class="actions"><a class="primary" href="#install">Install the skill</a><a href="https://github.com/Mineant/mio-game-art/blob/main/ui/hybrid.md">Read the workflow ↗</a></div>
+<div class="actions"><a class="primary" href="#install">Install the skill</a><a href="#elowen">See the Unity example ↓</a></div>
 </div>
 <article aria-label="Interactive inventory example">
 <div class="bar"><small>INVENTORY</small><small>LIVE EXAMPLE</small></div>
@@ -26,6 +26,34 @@
 </div>
 <div class="controls"><button id="clear">Remove</button><button id="swap">Replace</button><button id="reset">Restore</button></div>
 </article>
+</section>
+<section id="elowen" aria-labelledby="case-heading">
+<small>CASE STUDY &nbsp; / &nbsp; V2 HYBRID WORKFLOW</small>
+<h2 id="case-heading">Elowen’s satchel</h2>
+<p class="lead">One original ImageGen concept, rebuilt in Unity 2022.3 with Mio Game Art. Open either image at full size to compare the layout and artwork.</p>
+<div class="comparison">
+<figure><a href="elowen/concept.png"><img src="elowen/concept.png" width="1672" height="941" alt="Elowen the ranger and her satchel against a mountain valley in the generated concept."><figcaption>01 &nbsp; Original concept <span>ImageGen ↗</span></figcaption></a></figure>
+<figure><a href="elowen/unity.png"><img src="elowen/unity.png" width="1672" height="941" alt="Unity recreation with a separate character, equipment, inventory grid and hotbar on a transparent canvas."><figcaption>02 &nbsp; Rebuilt UI <span>Unity uGUI ↗</span></figcaption></a></figure>
+</div>
+<div class="experiment">
+<div><small>TEST THE FIRST SLOT</small><h3>What stays behind?</h3>
+<p>Switch between captures from Unity. The top-left slot keeps its frame while the icon and quantity change. Look at the blue gem next to it.</p>
+<div class="controls" role="group" aria-label="Unity inventory captures">
+<button data-state="filled" aria-pressed="true">Restore</button>
+<button data-state="empty" aria-pressed="false">Remove</button>
+<button data-state="replaced" aria-pressed="false">Replace</button>
+</div></div>
+<figure id="states">
+<img width="964" height="500" src="elowen/filled.png" alt="Six red potions in the first slot." data-shot="filled">
+<img width="964" height="500" src="elowen/empty.png" alt="The first slot has an empty frame and no number." data-shot="empty" hidden>
+<img width="964" height="500" src="elowen/replaced.png" alt="Twelve amethyst crystals in the first slot." data-shot="replaced" hidden>
+<figcaption aria-live="polite">Six potions <span>Unity capture</span></figcaption>
+</figure>
+</div>
+<details><summary>How the recreation works</summary>
+<p>The agent measured the concept in screen pixels and used the skill’s layout tools to place editable uGUI elements. ImageGen supplied the empty backplate, ranger, equipment and inventory artwork. The empty slot frame, hotbar icons and some ornament details came directly from the new concept.</p>
+<p>The scene uses a shared prefab for 24 inventory slots and six equipment slots. Unity draws the text, counts and capacity fill. The environment is intentionally absent. The new illustrations differ in detail from the concept.</p>
+<p>Play Mode checks covered clearing and restoring the potion stack, changing item data and opening and closing the sheet. These buttons show saved renders of that UI, with sample data. No game client runs on this page.</p></details>
 </section>
 <section class="flow">
 <div><small>01 / MEASURE</small><h2>Keep the layout</h2><p>Record bounds, spacing and hierarchy in screenshot pixels. Reuse one template for repeating elements.</p></div>
@@ -40,5 +68,5 @@
 <p>Guides are in Traditional Chinese. Ask in your preferred language. The included Unity adapter targets uGUI Overlay. Other platforms use project tools or need an adapter. <a href="https://github.com/Mineant/mio-game-art#requirements">Requirements ↗</a></p></section>
 </main>
 <footer>Mineant <a href="https://github.com/Mineant/mio-game-art/issues">Report an issue ↗</a></footer>
-<script src="demo.js"></script>
+<script src="demo.js?v=2"></script>
 </body></html>

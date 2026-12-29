@@ -4,6 +4,10 @@
 
 [互動示範](https://mineant.github.io/mio-game-art/) · [English](README.md) · [技能入口](SKILL.md)
 
+## Elowen 的背包
+
+[查看概念圖、Unity 重製畫面與三種實拍狀態](https://mineant.github.io/mio-game-art/#elowen)。本例以 ImageGen 原創選稿為基準，用 Unity uGUI 重製介面。移除左上角的六瓶藥水，再放入十二顆紫水晶，確認空格邊框和鄰格不變。
+
 ## 安裝
 
 在使用 Codex 的遊戲專案根目錄執行以下指令。

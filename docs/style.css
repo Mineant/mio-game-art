@@ -60,3 +60,21 @@ header{font-size:.8rem;gap:4px}
 .legend strong{font-size:1.08rem}
 .command{align-items:start;flex-direction:column;gap:12px}
 }
+
+#elowen h2{font-size:clamp(2rem,5vw,3.2rem)}
+#elowen .lead{max-width:720px;margin:0 0 28px}
+.comparison,.experiment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#elowen figure{margin:0;min-width:0}
+#elowen img{display:block;width:100%;height:auto;border-radius:12px;background:#1b1928;outline:1px solid #484450}
+#elowen img[hidden]{display:none}
+.comparison a:hover img{outline-color:var(--a)}
+#elowen figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:.91rem;margin-top:10px;font-weight:600}
+#elowen figcaption span{font-size:.76rem;color:var(--muted);font-weight:400}
+.experiment{margin:38px 0 22px;padding:clamp(15px,3vw,36px);border:1px solid #444155;background:#1c1a29;border-radius:18px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:5%}
+.experiment h3{margin:8px 0;font-size:1.6rem;letter-spacing:-.05em;line-height:1.2}
+.experiment p{font-size:.94rem}
+.experiment .controls{margin:20px 0 0}
+.experiment button[aria-pressed=true]{background:var(--a);color:#121623;border-color:var(--a)}
+#elowen details{margin-top:25px;max-width:820px}
+#elowen summary{color:var(--a);cursor:pointer;font-weight:600}
+@media(max-width:850px){.comparison,.experiment{grid-template-columns:minmax(0,1fr);gap:24px}.experiment{margin-top:26px}.experiment button{font-size:.8rem}#elowen figcaption{font-size:.85rem}}
