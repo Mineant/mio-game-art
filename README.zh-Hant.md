@@ -2,21 +2,15 @@
 
 **給 AI 助手一張介面圖，在 Unity、Unreal 或 Godot 裡得到可以繼續編輯的 UI。**
 
-看圖能知道羽毛在螢幕上的位置。要放進引擎，還要算出它相對於格子、背包和畫布的位置。Mio Game Art 讓助手拆出圖層、量測座標，再透過引擎工具建立物件。全程可以省去 HTML 打樣。
+[比較三款引擎](https://mineant.github.io/mio-game-art/?compare=1) · [安裝](#安裝) · [English](README.md)
 
-[比較三款引擎](https://mineant.github.io/mio-game-art/) · [安裝](#安裝) · [English](README.md)
-
-[![從 Elowen 背包概念圖到三款引擎的可編輯介面，示範移除、替換及還原藥水。](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
-
-觀看編輯器實錄　[Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo) · [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) · [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo)
+[![Unity uGUI 中的天鯨羅盤背包](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/?compare=1)
 
 ## 把第二格的羽毛拿掉
 
-[![Unity uGUI 中的天鯨羅盤背包](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/#test)
-
 [試著移除羽毛](https://mineant.github.io/mio-game-art/#test)。圖示與數量會一起消失，格框和旁邊的物品都留在原位。換上火焰碎片，再放回羽毛。
 
-我們從[同一張生成概念圖](docs/skywhale/concept.webp)製作乾淨的面板、透明物品圖集和 202 個版面節點。三款引擎各自輸出四張 1672 × 941 畫面。逐像素比較後，變動只出現在第二格，每款引擎還原後的畫面都與自己的起始畫面一致。
+我們從[同一張生成概念圖](docs/skywhale/concept.webp)製作乾淨的面板、獨立格框、透明物品圖集和 182 個版面節點。三款引擎各自輸出四張 1672 × 941 畫面。逐像素比較後，變動只出現在第二格，每款引擎還原後的畫面都與自己的起始畫面一致。 點選上圖，拖動分隔線比較原圖與實機。各引擎的字型、圖示和底部操作提示仍有差異。
 
 | 引擎畫面 | 移除 | 替換 |
 | --- | --- | --- |
@@ -25,6 +19,14 @@
 | [Godot Control](docs/skywhale/godot-filled.webp) | [空格](docs/skywhale/godot-empty.webp) | [火焰碎片](docs/skywhale/godot-replaced.webp) |
 
 物品切換是這次示範另寫的程式。裝備、排序和分類頁籤只展示外觀。鯨魚和面板花紋保留在插畫裡。實際遊戲的規則、資料和事件需要依專案接線。
+
+## 在編輯器裡看物件
+
+Mio Game Art 讓 AI 助手把介面拆成圖層，依照格子、背包和畫布的相對位置，在引擎裡放好每個物件。
+
+[![從 Elowen 背包概念圖到三款引擎的可編輯介面，示範移除、替換及還原藥水。](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
+
+觀看編輯器實錄　[Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo) · [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) · [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo)
 
 ## 安裝
 

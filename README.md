@@ -2,21 +2,15 @@
 
 **Give your coding agent a UI image. Get editable game UI in Unity, Unreal or Godot.**
 
-A screenshot tells an agent where an icon appears on screen. The editor needs to know where it belongs inside a slot, inside a grid, inside a canvas. Mio Game Art gives the agent a way to measure the image, separate the artwork and place the pieces through native editor tools. You can skip the HTML mockup.
+[Compare all three engines](https://mineant.github.io/mio-game-art/?compare=1) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
 
-[Compare all three engines](https://mineant.github.io/mio-game-art/) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
-
-[![Elowen’s inventory concept becomes editable UI. The editor recordings show a potion being removed, replaced and restored in three engines.](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
-
-Watch the editor walkthrough for [Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo), [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) or [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo).
+[![Skywhale Compass in Unity uGUI. The top row holds a compass, a feather and a frost lotus.](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/?compare=1)
 
 ## Try the empty slot test
 
-[![Skywhale Compass in Unity uGUI. The top row holds a compass, a feather and a frost lotus.](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/#test)
-
 [Remove the feather](https://mineant.github.io/mio-game-art/#test) in the second slot. Its icon and quantity disappear. The frame and the other 24 slots stay put. Replace it with ember shards, then restore it.
 
-We built this inventory from [one generated concept](docs/skywhale/concept.webp) using a clean panel sheet, a transparent item atlas and 202 layout nodes. Each engine rendered all four states at 1672 × 941. In every build, only the tested slot changed and the restored frame matched its own starting frame pixel for pixel.
+We built this inventory from [one generated concept](docs/skywhale/concept.webp) using a clean panel sheet, shaded slot frames, a transparent item atlas and 182 layout nodes. Each engine rendered all four states at 1672 × 941. In every build, only the tested slot changed and the restored frame matched its own starting frame pixel for pixel. Click the image and drag the divider to inspect differences in the type, redrawn icons and footer.
 
 | Native render | Empty | Replaced |
 | --- | --- | --- |
@@ -25,6 +19,14 @@ We built this inventory from [one generated concept](docs/skywhale/concept.webp)
 | [Godot Control](docs/skywhale/godot-filled.webp) | [Empty slot](docs/skywhale/godot-empty.webp) | [Ember shards](docs/skywhale/godot-replaced.webp) |
 
 The examples include custom slot logic. Equip, sorting and category tabs are visual examples. The decorative panels and whale are painted art. The skill helps an agent build your UI. You supply project rules, gameplay data and bindings.
+
+## See the objects in the editor
+
+Mio Game Art helps your agent separate the artwork, convert screen coordinates to positions inside each parent, and build the interface in your editor.
+
+[![Elowen’s inventory concept becomes editable UI. The editor recordings show a potion being removed, replaced and restored in three engines.](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
+
+Watch the editor walkthrough for [Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo), [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) or [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo).
 
 ## Install
 

@@ -10,31 +10,46 @@
 <script defer src="demo.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./"><span>✦</span> Mio Game Art</a><nav><a href="#demo">Editor demo</a><a href="#install">Install</a><a href="https://github.com/Mineant/mio-game-art">GitHub ↗</a></nav></header>
+<header>
+<a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M2 11 17 3l15 8-15 8z" fill="#c8baff"/><path d="m2 17 15 8 15-8M2 23l15 8 15-8" stroke="#997dfc" stroke-width="3"/></svg>Mio Game Art</a>
+<nav><a href="#demo">Editor demos</a><a href="https://github.com/Mineant/mio-game-art">GitHub ↗</a><a class="cta" href="#install">Get started</a></nav>
+</header>
 <main>
 <section id="showcase">
-<div class="intro"><div class="kicker">An art skill for coding agents</div>
-<h1>One concept. <em>Three engines.</em></h1>
-<p>Turn a UI image into editable objects in Unity, Unreal or Godot. <br>Your agent separates the artwork. The adapter places each piece in the engine.</p></div>
-<div class="switch" aria-label="Compare the concept with engine captures" role="group">
-<button data-mode="concept">Concept</button><button data-mode="unity" aria-pressed="true">Unity</button><button data-mode="unreal">Unreal</button><button data-mode="godot">Godot</button>
+<div class="intro">
+<h1>Turn an image into <em>editable game UI.</em></h1>
+<p>Give your coding agent a reference. Get native layers in Unity, Unreal or Godot.</p>
 </div>
 <figure>
-<a id="full" href="skywhale/unity-filled.webp" target="_blank" rel="noopener"><img id="shot" width="1672" height="941" src="skywhale/unity-filled.webp" alt="Skywhale Compass inventory rebuilt in Unity uGUI"></a>
-<figcaption><span id="source" aria-live="polite">Unity uGUI · 1672 × 941</span><a href="#test">Try the slot test ↓</a></figcaption>
+<div class="toolbar">
+<div class="switch" role="group" aria-label="Choose a render">
+<button data-mode="concept">Concept</button><button data-mode="unity" aria-pressed="true">Unity</button><button data-mode="unreal">Unreal</button><button data-mode="godot">Godot</button>
+</div>
+<button id="compare" aria-pressed="false"><span aria-hidden="true">◧</span> Compare</button>
+<a id="full" href="skywhale/unity-filled.webp" target="_blank" rel="noopener">Full size ↗</a>
+</div>
+<div class="viewer">
+<img id="shot" width="1672" height="941" src="skywhale/unity-filled.webp" alt="Skywhale Compass inventory in Unity">
+<div id="overlay" hidden>
+<img loading="lazy" src="skywhale/concept.webp" alt="Original concept" width="1672" height="941">
+<span id="divider"></span>
+<input id="split" type="range" min="0" max="100" value="36" aria-label="Concept overlay width">
+</div>
+</div>
+<figcaption><span id="source" aria-live="polite"></span><a href="#test">Test a slot ↓</a></figcaption>
 </figure>
 </section>
 <section class="proof" id="test">
-<div><div class="kicker">The empty slot test</div>
-<h2>Take out the feather.</h2>
-<p>Watch the second slot in the top row. The icon and quantity disappear together. The frame stays put. Restoring the stack returned every pixel to its starting value in all three builds.</p>
+<div><div class="kicker">Skywhale Compass</div>
+<h2>Remove the feather.</h2>
+<p>Inspect the second slot in the top row. The item and count change together. The frame and adjacent slots stay put.</p>
 <div class="actions"><button id="cycle">Remove feather</button><button id="reset">Reset</button></div></div>
-<div><div class="zoom" role="img" aria-label="Close-up of the first three slots"></div><small id="state" aria-live="polite"></small></div>
+<div><div class="zoom" role="img" aria-label="Detail of the first three slots"></div><small id="state" aria-live="polite"></small></div>
 </section>
-<p class="note">These controls switch between engine captures. The demo wires item changes only. Equip, sorting and category tabs are visual examples. The whale illustration and ornamental frames are painted artwork.</p>
+<p class="note">These are lossless captures of three native builds. The demo tests item changes. Equip, sorting and tabs are visual examples. The whale and ornamental panels are painted artwork.</p>
 <section id="demo">
-<div class="kicker">Inside the editor</div><h2>What can you actually edit?</h2>
-<p>In this second inventory, Elowen’s Satchel, follow a potion from the concept into the hierarchy. Its image, count and slot are separate objects.</p>
+<div class="kicker">Inside the editor</div><h2>Find the item in the editor.</h2>
+<p>Follow a potion through Elowen’s Satchel. Select its icon, quantity or frame in the editor, then see the stack change in play.</p>
 <div class="switch" role="group" aria-label="Choose an editor recording"><button data-engine="unity">Unity</button><button data-engine="unreal">Unreal</button><button data-engine="godot">Godot</button></div>
 <video controls playsinline muted preload="none" aria-label="Captioned editor walkthrough" poster="elowen/editor.jpg" src="elowen/editor.mp4"></video>
 <div class="links"><a href="elowen/concept.png">Original concept ↗</a><a id="native" href="elowen/unity.png">Unity capture ↗</a><a id="guide" href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/unity.md">Unity setup ↗</a></div>
@@ -59,5 +74,5 @@
 </ul>
 <p>Using a different engine? An agent can <a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/author-adapter.md">write and test an adapter</a> if the editor exposes the tools it needs.</p>
 </section>
-</main><footer>✦ &nbsp; Mio Game Art <a href="https://github.com/Mineant/mio-game-art/blob/main/README.zh-Hant.md">繁體中文 ↗</a></footer>
+</main><footer>Mio Game Art <a href="https://github.com/Mineant/mio-game-art/blob/main/README.zh-Hant.md">繁體中文 ↗</a></footer>
 </body></html>
