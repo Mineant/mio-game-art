@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mio Game Art"
+  short_description: "Review game art and build editable UI from reference images"
+  default_prompt: "Use $mio-game-art to inspect the target game, preserve approved art direction, and verify the requested changes in context."

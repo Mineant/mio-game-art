@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mio Game Art · Editable game UI and art direction</title>
+<meta name="description" content="A skill for AI coding agents. Turn a game screenshot into editable layers, check the art in context and test the states players see.">
+<link rel="icon" href="flask.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./" class="brand"><img src="flask.svg" width="34" height="34" alt="">Mio Game Art</a>
+<nav><a href="#install">Install</a><a href="https://github.com/Mineant/mio-game-art">GitHub ↗</a></nav></header>
+<main>
+<section class="intro">
+<div class="pitch"><small>GAME ART · AGENT SKILL</small>
+<h1>Build the UI<br>beneath the <em>art.</em></h1>
+<p>Give your coding agent a screenshot. Mio Game Art helps it separate artwork, text and controls, then test them in your game.</p>
+<div class="actions"><a class="primary" href="#install">Install the skill</a><a href="https://github.com/Mineant/mio-game-art/blob/main/ui/hybrid.md">Read the workflow ↗</a></div>
+</div>
+<article aria-label="Interactive inventory example">
+<div class="bar"><small>INVENTORY</small><small>LIVE EXAMPLE</small></div>
+<div class="stage">
+<div id="slot"><img src="flask.svg" id="icon" alt=""><b id="count">6</b></div>
+<div class="legend" aria-live="polite"><strong id="item">Rose tonic</strong><span id="details">6 items · Gold rim</span><span>Slot stays in place</span></div>
+</div>
+<div class="controls"><button id="clear">Remove</button><button id="swap">Replace</button><button id="reset">Restore</button></div>
+</article>
+</section>
+<section class="flow">
+<div><small>01 / MEASURE</small><h2>Keep the layout</h2><p>Record bounds, spacing and hierarchy in screenshot pixels. Reuse one template for repeating elements.</p></div>
+<div><small>02 / SEPARATE</small><h2>Recover the layers</h2><p>Keep clean assets. Use ImageGen for missing art and let the target UI system draw changing values.</p></div>
+<div><small>03 / VERIFY</small><h2>Test the empty state</h2><p>Remove an item, change a count and restore the original. Check for stray pixels and changes to nearby slots.</p></div>
+</section>
+<section id="install"><small>GET STARTED</small><h2>Install Mio Game Art</h2>
+<p>In a game project that uses Codex, clone the skill into the project’s skills directory. Skip this if you already have it installed.</p>
+<div class="command"><code id="cmd">git clone https://github.com/Mineant/mio-game-art.git .agents/skills/mio-game-art</code><button id="copy">Copy</button></div>
+<p>Open a new session, attach a reference and try this prompt.</p>
+<blockquote>$mio-game-art Rebuild one inventory slot in my game. Show it filled, empty and restored before making the full grid.</blockquote>
+<p>Guides are in Traditional Chinese. Ask in your preferred language. The included Unity adapter targets uGUI Overlay. Other platforms use project tools or need an adapter. <a href="https://github.com/Mineant/mio-game-art#requirements">Requirements ↗</a></p></section>
+</main>
+<footer>Mineant <a href="https://github.com/Mineant/mio-game-art/issues">Report an issue ↗</a></footer>
+<script src="demo.js"></script>
+</body></html>

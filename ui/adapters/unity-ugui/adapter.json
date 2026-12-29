@@ -1,0 +1,30 @@
+{
+  "contract": 1,
+  "id": "unity-ugui-overlay",
+  "target": {
+    "engine": "Unity",
+    "ui": "uGUI",
+    "testedVersions": [
+      "2022.3.62f3c1"
+    ]
+  },
+  "entry": "adapter.py",
+  "core": "Overlay.cs",
+  "transport": "Funplay execute_code via loopback HTTP",
+  "verified": [
+    "probe",
+    "inspect",
+    "plan",
+    "apply",
+    "create"
+  ],
+  "limits": [
+    "Active scene, existing enabled root Screen Space Overlay on primary display",
+    "Axis-aligned positive scales, no driven fields",
+    "Creation of RectTransform or single-Sprite Image under existing parent",
+    "Undo and saving handled by the host editor"
+  ],
+  "evidence": [
+    "../../references/unity.md"
+  ]
+}
