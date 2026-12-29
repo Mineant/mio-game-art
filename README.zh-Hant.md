@@ -4,7 +4,7 @@
 
 [比較三款引擎](https://mineant.github.io/mio-game-art/?compare=1) · [安裝](#安裝) · [English](README.md)
 
-[![Unity uGUI 中的天鯨羅盤背包](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/?compare=1)
+[![天鯨羅盤概念圖與 Unity、Unreal、Godot 的實機畫面，並排展示移除、替換及還原羽毛。](docs/skywhale/skywhale.gif)](https://mineant.github.io/mio-game-art/?compare=1)
 
 ## 把第二格的羽毛拿掉
 
@@ -24,9 +24,7 @@
 
 Mio Game Art 讓 AI 助手把介面拆成圖層，依照格子、背包和畫布的相對位置，在引擎裡放好每個物件。
 
-[![從 Elowen 背包概念圖到三款引擎的可編輯介面，示範移除、替換及還原藥水。](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
-
-觀看編輯器實錄　[Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo) · [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) · [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo)
+觀看 Elowen 編輯器實錄　[Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo) · [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) · [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo)
 
 ## 安裝
 

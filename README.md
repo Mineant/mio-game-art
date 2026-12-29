@@ -4,7 +4,7 @@
 
 [Compare all three engines](https://mineant.github.io/mio-game-art/?compare=1) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
 
-[![Skywhale Compass in Unity uGUI. The top row holds a compass, a feather and a frost lotus.](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/?compare=1)
+[![Skywhale Compass concept and native Unity, Unreal and Godot renders. Three close-ups show the feather stack removed, replaced with shards and restored.](docs/skywhale/skywhale.gif)](https://mineant.github.io/mio-game-art/?compare=1)
 
 ## Try the empty slot test
 
@@ -24,9 +24,7 @@ The examples include custom slot logic. Equip, sorting and category tabs are vis
 
 Mio Game Art helps your agent separate the artwork, convert screen coordinates to positions inside each parent, and build the interface in your editor.
 
-[![Elowen’s inventory concept becomes editable UI. The editor recordings show a potion being removed, replaced and restored in three engines.](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
-
-Watch the editor walkthrough for [Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo), [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) or [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo).
+Watch the Elowen editor walkthrough for [Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo), [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) or [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo).
 
 ## Install
 
