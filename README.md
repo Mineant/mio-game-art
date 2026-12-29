@@ -6,7 +6,7 @@ Your agent can see where a button belongs in a screenshot. Unity needs the butto
 
 [Watch the Unity demo](https://mineant.github.io/mio-game-art/#demo) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
 
-[![Unity Editor with an inventory slot selected in the Hierarchy and its properties visible in the Inspector](docs/elowen/editor.jpg)](https://mineant.github.io/mio-game-art/#demo)
+[![A fantasy inventory concept becomes editable Unity uGUI objects. The Inspector shows a potion stack being removed, replaced with crystals, and restored.](docs/elowen/editor.gif)](https://mineant.github.io/mio-game-art/#demo)
 
 ## What stays editable?
 

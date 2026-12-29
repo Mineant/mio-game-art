@@ -6,7 +6,7 @@ AI 看得出按鈕在截圖上的位置。要把它放進 Unity，還得考慮�
 
 [觀看 Unity 示範影片](https://mineant.github.io/mio-game-art/#demo) · [安裝](#安裝) · [引擎支援](#引擎支援) · [English](README.md)
 
-[![在 Unity 的 Hierarchy 選取背包格子，下方 Inspector 顯示可編輯的屬性](docs/elowen/editor.jpg)](https://mineant.github.io/mio-game-art/#demo)
+[![從奇幻背包概念圖到可編輯的 Unity uGUI 物件。Inspector 顯示藥水移除、換成水晶，再還原的過程。](docs/elowen/editor.gif)](https://mineant.github.io/mio-game-art/#demo)
 
 ## 哪些部分可以改？
 
