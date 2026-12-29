@@ -1,83 +1,62 @@
-<p align="center"><img src="docs/flask.svg" width="96" alt=""></p>
-
 # Mio Game Art
 
-[![Layout tests](https://github.com/Mineant/mio-game-art/actions/workflows/test.yml/badge.svg)](https://github.com/Mineant/mio-game-art/actions/workflows/test.yml)
+**An AI coding skill that turns a reference image into Unity UI you can edit in the Inspector.**
 
-**An agent skill for game art direction and editable UI.** Give your coding agent a screenshot and a target project. It can review the art in context, identify reusable components and help rebuild a screen using the project's own UI system.
+Your agent can see where a button belongs in a screenshot. Unity needs the button's position relative to its parent, accounting for anchors, pivot, and Canvas scale. Mio Game Art reads the scene and handles that conversion directly in Unity uGUI. You can skip the HTML mockup.
 
-[Try the interactive demo](https://mineant.github.io/mio-game-art/) · [繁體中文](README.zh-Hant.md) · [Skill instructions](SKILL.md)
+[Watch the Unity demo](https://mineant.github.io/mio-game-art/#demo) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
 
-## Elowen’s satchel · Unity case study
+[![Unity Editor with an inventory slot selected in the Hierarchy and its properties visible in the Inspector](docs/elowen/editor.jpg)](https://mineant.github.io/mio-game-art/#demo)
 
-| Original ImageGen concept | Editable Unity uGUI recreation |
-|:---:|:---:|
-| [![Original fantasy inventory](docs/elowen/concept.png)](docs/elowen/concept.png) | [![Rebuilt Unity inventory](docs/elowen/unity.png)](docs/elowen/unity.png) |
+## What stays editable?
 
-[Switch between the Unity captures](https://mineant.github.io/mio-game-art/#elowen) to see six potions removed and replaced with twelve amethysts. The agent used the [hybrid workflow](ui/hybrid.md) to build a shared slot prefab. The character, equipment and item art are separate from the backplate. The game world is omitted.
+In [Elowen's satchel](https://mineant.github.io/mio-game-art/#elowen), each slot uses the same prefab. Remove the potion and its count disappears. The frame stays put. Swap in twelve amethysts and the neighboring gem stays untouched.
 
-| Filled | Removed | Replaced |
+| Six potions | Empty slot | Twelve amethysts |
 |:---:|:---:|:---:|
-| ![Six potions](docs/elowen/filled.png) | ![First slot empty](docs/elowen/empty.png) | ![Twelve amethysts](docs/elowen/replaced.png) |
+| ![Potion with a count of six](docs/elowen/filled.png) | ![Empty frame with no count](docs/elowen/empty.png) | ![Amethyst with a count of twelve](docs/elowen/replaced.png) |
 
-## Start with one slot
+Compare the [original ImageGen concept](docs/elowen/concept.png) with the [Unity render](docs/elowen/unity.png). The character, equipment, and inventory are separate layers. The scenery stays out of the UI.
 
-A potion, its quantity and a gold rim can look like one image. Remove the potion and the empty slot should still work. Mio Game Art uses that change of state to decide which layers need to be separate.
+## How the agent builds the scene
 
-| Filled | Empty | Replaced |
-|:---:|:---:|:---:|
-| <img src="docs/flask.svg" width="76" alt="Rose tonic"> | No icon or count | <img src="docs/shard.svg" width="76" alt="Sea glass"> |
-| 6 · gold rim | Same slot | 12 · jade rim |
+1. **Identify the parts.** The agent marks the panel, a sample slot, and the grid spacing. [Layout scripts](ui/decomposition.md) calculate the remaining rectangles in screen pixels.
+2. **Separate the artwork.** The [hybrid workflow](ui/hybrid.md) reuses clean assets and crops isolated details. The agent can use ImageGen to redraw obscured layers, such as the empty slot behind an item.
+3. **Place the objects.** The [positioning helper](ui/references/concept.md) maps rectangles to the target screen. The [Unity adapter](ui/references/unity.md) inspects the Canvas, validates the placement plan, and calculates each `RectTransform` in its parent's coordinates.
+4. **Wire and verify.** The agent uses project-specific Editor tools for prefabs, text, and interaction. It reopens the scene, checks placement against the reference, and tests item changes in the game.
 
-The demo illustrates state changes in a browser. The skill works inside your agent and uses your project’s tools. You can also request a read-only art review, sprite cleanup, character studies, narrative illustrations, motion feedback or VFX direction.
+## Engine support
+
+| Target | What's available |
+|---|---|
+| Unity uGUI | Bundled [Editor adapter](ui/references/unity.md), tested on Unity 2022.3.62f3c1. It places existing objects and creates groups and single-sprite Images on an active **Screen Space Overlay** Canvas on the primary display. |
+| Unreal, Godot, and custom engines | Reuse the layout data and [write a native adapter](ui/references/author-adapter.md). These engines have no bundled adapter. |
+| Web games | Use the [browser workflow](playbooks/selected-screen-verification.md) in the existing project. |
 
 ## Install
 
-For a project using Codex, run this from the project root.
+For Codex, run this in your project root. For a personal install, use `~/.agents/skills/mio-game-art` as the destination instead.
 
 ```sh
 git clone https://github.com/Mineant/mio-game-art.git .agents/skills/mio-game-art
 ```
 
-For a personal install, clone into `~/.agents/skills/mio-game-art` instead. Choose one location. If the directory already exists, check your local changes before updating. Other clients that support `SKILL.md` can use their own skill directories. Keep the entire folder together.
+The Unity command-line bridge runs Editor code through a local Funplay MCP connection. [Check the project and port](ui/references/unity.md), back up the scene, and review the placement plan before applying it.
 
-Start a new session and attach a reference you have permission to use. The playbooks are written in Traditional Chinese. Ask in your preferred language.
-
-```text
-$mio-game-art Rebuild the inventory in this screenshot in my existing game.
-Keep the world out of the UI. Show one slot filled, emptied and restored
-before building the grid. Work in a separate preview scene.
-```
-
-For a review only, try this.
+Start a new session and attach an image you have permission to use. Try this prompt in your preferred language.
 
 ```text
-$mio-game-art Review this HUD at gameplay size. Identify the first thing
-that draws attention and the smallest change that would help. Do not edit files.
+$mio-game-art Rebuild this inventory in a separate Unity uGUI preview scene.
+Leave out the background. Show the placement plan before applying it.
+Build one slot and test removing, replacing, and restoring its item.
+Check the frame and neighboring slots after building the grid.
 ```
-
-## How it works
-
-1. **Measure.** The agent identifies components and records source rectangles. The [decomposition helper](ui/decomposition.md) expands repeated grids and nested positions.
-2. **Separate.** Reuse clean artwork. Crop only isolated elements. Use ImageGen for missing or contaminated layers when available. Keep values, focus and input in native controls.
-3. **Place.** Use the project's layout tools. The [positioning helper](ui/references/concept.md) can suggest image matches for review or create a plan from known rectangles.
-4. **Verify.** Check the result at actual display size, change the state, inspect nearby instances and reload. [Hybrid workflow](ui/hybrid.md)
-
-## Platform support
-
-| Target | What's included |
-|---|---|
-| Unity uGUI | [Editor adapter](ui/references/unity.md) for active primary-display Screen Space Overlay canvases. Tested on Unity 2022.3.62f3c1. Supports rectangle placement and creation of groups and single-sprite Images. |
-| Web | [Browser workflow](playbooks/selected-screen-verification.md) for the existing project. Optional static HTML comparison helper. |
-| Unreal, Godot and custom engines | [Platform guide](playbooks/platform.md), portable screen rectangles and [adapter authoring guide](ui/references/author-adapter.md). No bundled engine adapter for these targets. |
-
-The Unity command-line bridge needs a running local Funplay MCP editor connection. Check the project and port before invoking it. The bridge executes editor code. Review plans and back up the relevant scene before applying changes. There is no requirement to build an intermediate HTML page.
 
 ## Requirements
 
-Reading the guides only requires a compatible agent. Image generation requires access to ImageGen through your agent. No model, game assets or engine binaries are bundled.
+Use an agent that supports [SKILL.md](SKILL.md) and keep the skill folder intact. The guides are in Traditional Chinese. Generation requires ImageGen access through your agent. Bring your own project and assets.
 
-For the Python helpers, use Python 3.11 in a virtual environment. Run these commands in the skill folder.
+For the Python helpers, use a Python 3.11 virtual environment. Run these commands in the skill folder.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -86,10 +65,12 @@ python -m unittest discover -s tests
 python ui/scripts/concept.py --help
 ```
 
-Pillow handles image inspection and crop records. OpenCV and NumPy are needed for reference matching. The optional [static HTML comparison](playbooks/static-html.md) also needs `python -m pip install playwright` and `python -m playwright install chromium`. The Python tests cover offline helpers and distribution integrity. Engine verification runs separately.
+Pillow handles image inspection and crop records. OpenCV and NumPy support reference matching. The optional [static HTML comparison](playbooks/static-html.md) also needs `python -m pip install playwright` and `python -m playwright install chromium`.
 
-## More workflows
+[Layout tests](https://github.com/Mineant/mio-game-art/actions/workflows/test.yml) cover the offline helpers and distribution. Verify the scene separately in your engine.
+
+## More art workflows
 
 [Art review](playbooks/visual-audit.md) · [Isolated assets](playbooks/isolated-assets.md) · [Character portraits](playbooks/character-portrait.md) · [Narrative CG](playbooks/narrative-cg.md) · [Unity VFX](playbooks/vfx-workflows.md)
 
-[Report a problem](https://github.com/Mineant/mio-game-art/issues) with the target UI system, version, steps and expected result. Remove private project paths, credentials and unpublished artwork before posting.
+[Report a problem](https://github.com/Mineant/mio-game-art/issues) with the target UI system, version, steps, and expected result. Remove private project paths, credentials, and unpublished artwork before posting.
