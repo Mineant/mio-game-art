@@ -10,7 +10,11 @@
 
 [試著移除羽毛](https://mineant.github.io/mio-game-art/#test)。圖示與數量會一起消失，格框和旁邊的物品都留在原位。換上火焰碎片，再放回羽毛。
 
-我們從[同一張生成概念圖](docs/skywhale/concept.webp)製作乾淨的面板、獨立格框、透明物品圖集和 182 個版面節點。三款引擎各自輸出四張 1672 × 941 畫面。逐像素比較後，變動只出現在第二格，每款引擎還原後的畫面都與自己的起始畫面一致。 點選上圖，拖動分隔線比較原圖與實機。各引擎的字型、圖示和底部操作提示仍有差異。
+我們從[同一張生成概念圖](docs/skywhale/concept.webp)製作乾淨的面板、獨立格框、透明物品圖集和六組可獨立編輯的控制器提示。三款引擎各自輸出四張 1672 × 941 畫面。逐像素比較後，變動只出現在第二格，每款引擎還原後的畫面都與自己的起始畫面一致。點選上圖，拖動分隔線比較原圖與實機。各引擎的字型與重繪圖示仍有差異。
+
+[比較底部控制器提示](https://mineant.github.io/mio-game-art/#prompts)。六組圖示與文字都能分開編輯。控制器提示只展示外觀，物品切換使用滑鼠點擊。
+
+[逐區驗收工具](ui/references/region-check.md)會對照原始概念圖。這個範例檢查了 [70 個區域](docs/skywhale/regions.json)，包括每個物品格、屬性列、底欄按鍵和標籤。可查看 [Unity](docs/skywhale/unity-review.json)、[Unreal](docs/skywhale/unreal-review.json) 和 [Godot](docs/skywhale/godot-review.json) 的驗收紀錄。
 
 | 引擎畫面 | 移除 | 替換 |
 | --- | --- | --- |

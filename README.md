@@ -10,7 +10,11 @@
 
 [Remove the feather](https://mineant.github.io/mio-game-art/#test) in the second slot. Its icon and quantity disappear. The frame and the other 24 slots stay put. Replace it with ember shards, then restore it.
 
-We built this inventory from [one generated concept](docs/skywhale/concept.webp) using a clean panel sheet, shaded slot frames, a transparent item atlas and 182 layout nodes. Each engine rendered all four states at 1672 × 941. In every build, only the tested slot changed and the restored frame matched its own starting frame pixel for pixel. Click the image and drag the divider to inspect differences in the type, redrawn icons and footer.
+We built this inventory from [one generated concept](docs/skywhale/concept.webp) using a clean panel sheet, shaded slot frames, a transparent item atlas and six independently editable controller prompts. Each engine rendered all four states at 1672 × 941. In every build, only the tested slot changed and the restored frame matched its own starting frame pixel for pixel. Click the image and drag the divider to inspect differences in the type and redrawn icons.
+
+[Compare the controller bar](https://mineant.github.io/mio-game-art/#prompts) across all three engines. Each prompt has its own glyph and label. The controls are visual examples. The demo accepts clicks on inventory slots.
+
+The [region check](ui/references/region-check.md) compares each capture with the original concept. This example covers [70 regions](docs/skywhale/regions.json), including every inventory cell, stat row and footer prompt. Review the observations for [Unity](docs/skywhale/unity-review.json), [Unreal](docs/skywhale/unreal-review.json) or [Godot](docs/skywhale/godot-review.json).
 
 | Native render | Empty | Replaced |
 | --- | --- | --- |
@@ -18,7 +22,7 @@ We built this inventory from [one generated concept](docs/skywhale/concept.webp)
 | [Unreal UMG](docs/skywhale/unreal-filled.webp) | [Empty slot](docs/skywhale/unreal-empty.webp) | [Ember shards](docs/skywhale/unreal-replaced.webp) |
 | [Godot Control](docs/skywhale/godot-filled.webp) | [Empty slot](docs/skywhale/godot-empty.webp) | [Ember shards](docs/skywhale/godot-replaced.webp) |
 
-The examples include custom slot logic. Equip, sorting and category tabs are visual examples. The decorative panels and whale are painted art. The skill helps an agent build your UI. You supply project rules, gameplay data and bindings.
+Equip, sorting and category tabs have no gameplay bindings. The decorative panels and whale are painted art. The skill helps an agent build your UI. You supply project rules, gameplay data and bindings.
 
 ## See the objects in the editor
 

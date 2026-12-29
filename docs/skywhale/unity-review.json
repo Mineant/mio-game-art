@@ -1,0 +1,285 @@
+{
+  "snapshot": "41667840ef1c581ecda48c19ef4f361e7217578bff0218c1b7ea579764048a3d",
+  "decisions": {
+    "Header": {
+      "status": "match",
+      "note": "Inventory on the left and gold balance on the right. Floating islands visible between them."
+    },
+    "BagTitle": {
+      "status": "match",
+      "note": "Backpack, gold underline and Inventory present. Type weight varies. Bold serif, slightly wider title and controller labels."
+    },
+    "Coins": {
+      "status": "match",
+      "note": "32,528 sits between the coin and a small gold star."
+    },
+    "Tabs": {
+      "status": "match",
+      "note": "Six visible symbols. Cream focus remains on the first tab."
+    },
+    "Grid": {
+      "status": "match",
+      "note": "Five rows and five columns. Compass frame has a thinner glow than the reference."
+    },
+    "Capacity": {
+      "status": "match",
+      "note": "Both pills readable with the rarity setting and 25 / 2,000."
+    },
+    "Arrow": {
+      "status": "match",
+      "note": "Downward stem and arrowhead visible between Rarity and the star."
+    },
+    "Whale": {
+      "status": "match",
+      "note": "White whale above a blue crystal, compass rim and stars. Painted highlights differ."
+    },
+    "Name": {
+      "status": "match",
+      "note": "Centered on blue plaque between ornaments. Five stars below."
+    },
+    "Lore": {
+      "status": "match",
+      "note": "Five intact lines on cream. First line ends at great, last ends with beyond the horizon."
+    },
+    "Equip": {
+      "status": "match",
+      "note": "White label right of star inside navy gold-trimmed capsule."
+    },
+    "Emblem": {
+      "status": "match",
+      "note": "Gold wings and compass above Traveler Stats. Level 94 in the lower pill."
+    },
+    "Floral": {
+      "status": "match",
+      "note": "Gold divider below last row and white flowers at the lower right."
+    },
+    "Footer": {
+      "status": "match",
+      "note": "Six prompts in the reference order, no numbered instructions. Sky and both cliff edges remain visible."
+    },
+    "Bar": {
+      "status": "match",
+      "note": "Blue band with sky visible through it and fading ends. Tint and fade profile differ slightly. Bold serif, slightly wider title and controller labels."
+    },
+    "GlyphLB": {
+      "status": "match",
+      "note": "Left ivory shoulder button, black LB, slightly heavier outline."
+    },
+    "GlyphRB": {
+      "status": "match",
+      "note": "Mirrored cream shoulder button, black RB visible."
+    },
+    "GlyphL": {
+      "status": "match",
+      "note": "Left stick uses a clearer L and arrow than the painted symbol."
+    },
+    "GlyphRS": {
+      "status": "match",
+      "note": "RS stick and down triangle visible. Base is rounder than reference."
+    },
+    "GlyphA": {
+      "status": "match",
+      "note": "Green A, black fill and ivory rim before Equip."
+    },
+    "GlyphB": {
+      "status": "match",
+      "note": "Red B, black fill and ivory rim before Back."
+    },
+    "LabelLB": {
+      "status": "match",
+      "note": "Switch Category follows LB on a single baseline."
+    },
+    "LabelRB": {
+      "status": "match",
+      "note": "Switch Panel follows RB with clear space before the stick."
+    },
+    "LabelL": {
+      "status": "match",
+      "note": "Sort is between the stick and RS."
+    },
+    "LabelRS": {
+      "status": "match",
+      "note": "Item Details fits before the A icon."
+    },
+    "LabelA": {
+      "status": "match",
+      "note": "Equip separates the green A and red B."
+    },
+    "LabelB": {
+      "status": "match",
+      "note": "Back is fully visible before the right fade."
+    },
+    "Tab0": {
+      "status": "match",
+      "note": "All over cream"
+    },
+    "Tab1": {
+      "status": "match",
+      "note": "Weapons under sword"
+    },
+    "Tab2": {
+      "status": "match",
+      "note": "Artifacts under flower"
+    },
+    "Tab3": {
+      "status": "match",
+      "note": "Materials under shard"
+    },
+    "Tab4": {
+      "status": "match",
+      "note": "Consumables fits beneath flask"
+    },
+    "Tab5": {
+      "status": "match",
+      "note": "Quest under book"
+    },
+    "Cell00": {
+      "status": "match",
+      "note": "Blue orb inside gold rings, 1"
+    },
+    "Cell01": {
+      "status": "match",
+      "note": "Gold feather angled up, 18"
+    },
+    "Cell02": {
+      "status": "match",
+      "note": "Blue lotus, 27"
+    },
+    "Cell03": {
+      "status": "match",
+      "note": "Flame-red shard, 14"
+    },
+    "Cell04": {
+      "status": "match",
+      "note": "Violet hourglass, 9"
+    },
+    "Cell05": {
+      "status": "match",
+      "note": "Blue crescent, 7"
+    },
+    "Cell06": {
+      "status": "match",
+      "note": "Brass armillary, 3"
+    },
+    "Cell07": {
+      "status": "match",
+      "note": "Blue butterfly, 22"
+    },
+    "Cell08": {
+      "status": "match",
+      "note": "Gold and blue key, 5"
+    },
+    "Cell09": {
+      "status": "match",
+      "note": "Sealed envelope, 12"
+    },
+    "Cell10": {
+      "status": "match",
+      "note": "Ice cluster, 36"
+    },
+    "Cell11": {
+      "status": "match",
+      "note": "Amber flask, 15"
+    },
+    "Cell12": {
+      "status": "match",
+      "note": "Purple geode, 8"
+    },
+    "Cell13": {
+      "status": "match",
+      "note": "Swirling water sphere, 11"
+    },
+    "Cell14": {
+      "status": "match",
+      "note": "White bells and green leaves, 28"
+    },
+    "Cell15": {
+      "status": "match",
+      "note": "Four-point star, 19"
+    },
+    "Cell16": {
+      "status": "match",
+      "note": "Star book, 4"
+    },
+    "Cell17": {
+      "status": "match",
+      "note": "Castle globe, 2"
+    },
+    "Cell18": {
+      "status": "match",
+      "note": "White gold quill, 6"
+    },
+    "Cell19": {
+      "status": "match",
+      "note": "Yellow bloom, 33"
+    },
+    "Cell20": {
+      "status": "match",
+      "note": "Violet dreamcatcher, 10"
+    },
+    "Cell21": {
+      "status": "match",
+      "note": "Blue feather, 17"
+    },
+    "Cell22": {
+      "status": "match",
+      "note": "Lit lantern, 13"
+    },
+    "Cell23": {
+      "status": "match",
+      "note": "Pink coral, 25"
+    },
+    "Cell24": {
+      "status": "match",
+      "note": "Pearl inside shell, 21"
+    },
+    "Stat00": {
+      "status": "match",
+      "note": "Heart and 42,736 HP"
+    },
+    "Stat01": {
+      "status": "match",
+      "note": "Sword and 2,948 ATK"
+    },
+    "Stat02": {
+      "status": "match",
+      "note": "Shield and 1,112 DEF"
+    },
+    "Stat03": {
+      "status": "match",
+      "note": "Linked rings and 589 mastery"
+    },
+    "Stat04": {
+      "status": "match",
+      "note": "Energy swirl and 165.3%"
+    },
+    "Stat05": {
+      "status": "match",
+      "note": "Starburst and 72.6% rate"
+    },
+    "Stat06": {
+      "status": "match",
+      "note": "Critical damage 198.4%"
+    },
+    "Stat07": {
+      "status": "match",
+      "note": "Cross and 0.0% healing"
+    },
+    "Stat08": {
+      "status": "match",
+      "note": "Second healing label fits with 0.0%"
+    },
+    "Stat09": {
+      "status": "match",
+      "note": "Swirl with 46.6% elemental bonus"
+    },
+    "Stat10": {
+      "status": "match",
+      "note": "Sword with 0.0% physical bonus"
+    },
+    "Stat11": {
+      "status": "match",
+      "note": "Wing and 112.0% speed"
+    }
+  }
+}

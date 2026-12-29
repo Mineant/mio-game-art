@@ -62,3 +62,10 @@ button,.cta{padding:9px;font-size:13px}.switch button{padding:9px 0;flex:1}
 figcaption{padding:10px;gap:3px}.intro h1 em,li a{display:block}#showcase{padding-top:30px}.actions{margin-bottom:25px}
 .intro h1{font-size:clamp(33px,9vw,49px)}.intro p{margin:14px auto 20px}
 }
+
+#prompts{max-width:1000px;margin:auto}
+.bars{overflow-x:auto;padding:8px 0 12px}
+.bars>div{min-width:860px;margin:10px 0}
+.bars small{position:sticky;left:0}
+.bar{aspect-ratio:1232/66;overflow:hidden;border-radius:6px;margin-top:5px}
+.bar img{width:135.714286%;max-width:none;transform:translate(-13.157895%,-91.710946%)}

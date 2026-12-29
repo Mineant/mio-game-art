@@ -34,6 +34,8 @@ description: "Cross-platform game art direction, style review, sprites, CG, VFX,
 
 ## UI 與 HUD
 
+- **有選稿的重建與移植必做[逐區原稿驗收](ui/references/region-check.md)。** 依原圖列出完整範圍與細項，逐平台跑 region_check.py，檢查每個區域和實機截圖。漏審、提示錯置、未核准的替換或缺件要先修正再交付。位置回讀和狀態還原另驗。
+
 - 建立、修改、移植可操作畫面時，依[UI 工作流程](playbooks/ui-workflow.md)預設採用[跨平台混合製作](ui/hybrid.md)。截圖用來定位，優先沿用乾淨原件，缺損或混層的美術用 ImageGen 拆製。動態內容由目標平台獨立呈現，先驗清空與替換再量產。有截圖或選稿先由代理[拆解元件](ui/decomposition.md)，再用[內建定位與轉接工具](ui/adapter.md)預演、組裝、回讀。目的地是原生 UI 時直接在該平台製作，不需先建立 HTML。
 - 只要求拆解、素材、概念或評審時停在指定交付物。只要求座標或轉接器時直接讀[定位工具](ui/adapter.md)，不用重做美術。
 - **Unreal** 確認 UMG 與版本後，依[Unreal 操作說明](ui/references/unreal.md)使用內建 Editor 外掛建立新的 Widget Blueprint。已有介面、Slate 或不相容版本先查原生專案工具。

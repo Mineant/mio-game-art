@@ -47,6 +47,18 @@
 <div><div class="zoom" role="img" aria-label="Detail of the first three slots"></div><small id="state" aria-live="polite"></small></div>
 </section>
 <p class="note">These are lossless captures of three native builds. The demo tests item changes. Equip, sorting and tabs are visual examples. The whale and ornamental panels are painted artwork.</p>
+<section id="prompts">
+<div class="kicker">Detail comparison</div>
+<h2>Six prompts, twelve editable parts.</h2>
+<p>Each button symbol and label is a separate object. Compare the lettering, spacing and translucent strip below. Controller actions are unbound in this demo.</p>
+<div class="bars" tabindex="0" role="region" aria-label="Controller bars. Scroll horizontally on smaller screens.">
+<div><small>Concept</small><div class="bar"><img loading="lazy" width="1672" height="941" src="skywhale/concept.webp" alt="Concept controller bar with Switch Category, Switch Panel, Sort, Item Details, Equip and Back"></div></div>
+<div><small>Unity uGUI</small><div class="bar"><img loading="lazy" width="1672" height="941" src="skywhale/unity-filled.webp" alt="Unity uGUI controller bar with Switch Category, Switch Panel, Sort, Item Details, Equip and Back"></div></div>
+<div><small>Unreal UMG</small><div class="bar"><img loading="lazy" width="1672" height="941" src="skywhale/unreal-filled.webp" alt="Unreal UMG controller bar with Switch Category, Switch Panel, Sort, Item Details, Equip and Back"></div></div>
+<div><small>Godot Control</small><div class="bar"><img loading="lazy" width="1672" height="941" src="skywhale/godot-filled.webp" alt="Godot Control controller bar with Switch Category, Switch Panel, Sort, Item Details, Equip and Back"></div></div>
+</div>
+<p>We reviewed <a href="skywhale/regions.json">70 regions</a> in each engine against the concept, including each symbol and label. <a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/region-check.md">See the review process ↗</a></p>
+</section>
 <section id="demo">
 <div class="kicker">Inside the editor</div><h2>Find the item in the editor.</h2>
 <p>Follow a potion through Elowen’s Satchel. Select its icon, quantity or frame in the editor, then see the stack change in play.</p>
@@ -60,7 +72,7 @@
 <div class="steps">
 <div><h3>01 &nbsp; Separate</h3><p>The agent measures the reference, keeps clean assets and regenerates artwork hidden behind items. Text becomes labels.</p></div>
 <div><h3>02 &nbsp; Place</h3><p>A screenshot gives screen coordinates. A child object needs coordinates relative to its parent. The adapter handles that conversion using the target canvas.</p></div>
-<div><h3>03 &nbsp; Check</h3><p>The agent reads the objects back, compares the render with the reference and tests a change. You can adjust the result in your editor.</p></div>
+<div><h3>03 &nbsp; Check</h3><p>The agent reads the objects back, checks each region against the original image and tests a change. You can adjust the result in your editor.</p></div>
 </div></section>
 <section id="install"><div class="kicker">Get started</div><h2>Try one slot in your project.</h2>
 <p>Run this in the project root for Codex. Start a fresh session, attach artwork you can use and paste the prompt below.</p>

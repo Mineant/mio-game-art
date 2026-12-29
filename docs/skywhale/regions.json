@@ -1,0 +1,719 @@
+{
+  "reference": {
+    "path": "docs/skywhale/concept.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "7a7959d497e24406e631e3d2973923063cb2b0ca4e192c71fe21708038e24008"
+  },
+  "regions": [
+    {
+      "key": "Header",
+      "rect": [
+        0,
+        0,
+        1672,
+        101
+      ],
+      "expect": "Title and currency on open sky"
+    },
+    {
+      "key": "BagTitle",
+      "rect": [
+        0,
+        0,
+        430,
+        101
+      ],
+      "expect": "Bag icon, Inventory and gold rule"
+    },
+    {
+      "key": "Coins",
+      "rect": [
+        1450,
+        0,
+        222,
+        101
+      ],
+      "expect": "Coin, 32,528 and star"
+    },
+    {
+      "key": "Tabs",
+      "rect": [
+        0,
+        101,
+        648,
+        128
+      ],
+      "expect": "Six tabs, All selected and ornamental separator"
+    },
+    {
+      "key": "Tab0",
+      "rect": [
+        67,
+        136,
+        94,
+        74
+      ],
+      "expect": "All"
+    },
+    {
+      "key": "Tab1",
+      "rect": [
+        160,
+        136,
+        94,
+        74
+      ],
+      "expect": "Weapons"
+    },
+    {
+      "key": "Tab2",
+      "rect": [
+        253,
+        136,
+        94,
+        74
+      ],
+      "expect": "Artifacts"
+    },
+    {
+      "key": "Tab3",
+      "rect": [
+        346,
+        136,
+        94,
+        74
+      ],
+      "expect": "Materials"
+    },
+    {
+      "key": "Tab4",
+      "rect": [
+        439,
+        136,
+        94,
+        74
+      ],
+      "expect": "Consumables"
+    },
+    {
+      "key": "Tab5",
+      "rect": [
+        532,
+        136,
+        94,
+        74
+      ],
+      "expect": "Quest"
+    },
+    {
+      "key": "Grid",
+      "rect": [
+        0,
+        229,
+        648,
+        551
+      ],
+      "expect": "5 x 5, gold focus on compass, no opaque quantity panels"
+    },
+    {
+      "key": "Cell00",
+      "rect": [
+        58,
+        230,
+        111,
+        110
+      ],
+      "expect": "Compass x1 on a rounded frame"
+    },
+    {
+      "key": "Cell01",
+      "rect": [
+        172,
+        230,
+        111,
+        110
+      ],
+      "expect": "Feather x18 on a rounded frame"
+    },
+    {
+      "key": "Cell02",
+      "rect": [
+        286,
+        230,
+        111,
+        110
+      ],
+      "expect": "Lotus x27 on a rounded frame"
+    },
+    {
+      "key": "Cell03",
+      "rect": [
+        400,
+        230,
+        111,
+        110
+      ],
+      "expect": "Shard x14 on a rounded frame"
+    },
+    {
+      "key": "Cell04",
+      "rect": [
+        514,
+        230,
+        111,
+        110
+      ],
+      "expect": "Hourglass x9 on a rounded frame"
+    },
+    {
+      "key": "Cell05",
+      "rect": [
+        58,
+        343,
+        111,
+        110
+      ],
+      "expect": "Moon x7 on a rounded frame"
+    },
+    {
+      "key": "Cell06",
+      "rect": [
+        172,
+        343,
+        111,
+        110
+      ],
+      "expect": "Globe x3 on a rounded frame"
+    },
+    {
+      "key": "Cell07",
+      "rect": [
+        286,
+        343,
+        111,
+        110
+      ],
+      "expect": "Butterfly x22 on a rounded frame"
+    },
+    {
+      "key": "Cell08",
+      "rect": [
+        400,
+        343,
+        111,
+        110
+      ],
+      "expect": "Key x5 on a rounded frame"
+    },
+    {
+      "key": "Cell09",
+      "rect": [
+        514,
+        343,
+        111,
+        110
+      ],
+      "expect": "Letter x12 on a rounded frame"
+    },
+    {
+      "key": "Cell10",
+      "rect": [
+        58,
+        451,
+        111,
+        110
+      ],
+      "expect": "Crystal x36 on a rounded frame"
+    },
+    {
+      "key": "Cell11",
+      "rect": [
+        172,
+        451,
+        111,
+        110
+      ],
+      "expect": "Elixir x15 on a rounded frame"
+    },
+    {
+      "key": "Cell12",
+      "rect": [
+        286,
+        451,
+        111,
+        110
+      ],
+      "expect": "Amethyst x8 on a rounded frame"
+    },
+    {
+      "key": "Cell13",
+      "rect": [
+        400,
+        451,
+        111,
+        110
+      ],
+      "expect": "Orb x11 on a rounded frame"
+    },
+    {
+      "key": "Cell14",
+      "rect": [
+        514,
+        451,
+        111,
+        110
+      ],
+      "expect": "Lily x28 on a rounded frame"
+    },
+    {
+      "key": "Cell15",
+      "rect": [
+        58,
+        559,
+        111,
+        110
+      ],
+      "expect": "Star x19 on a rounded frame"
+    },
+    {
+      "key": "Cell16",
+      "rect": [
+        172,
+        559,
+        111,
+        110
+      ],
+      "expect": "Atlas x4 on a rounded frame"
+    },
+    {
+      "key": "Cell17",
+      "rect": [
+        286,
+        559,
+        111,
+        110
+      ],
+      "expect": "Citadel x2 on a rounded frame"
+    },
+    {
+      "key": "Cell18",
+      "rect": [
+        400,
+        559,
+        111,
+        110
+      ],
+      "expect": "Quill x6 on a rounded frame"
+    },
+    {
+      "key": "Cell19",
+      "rect": [
+        514,
+        559,
+        111,
+        110
+      ],
+      "expect": "Sunbloom x33 on a rounded frame"
+    },
+    {
+      "key": "Cell20",
+      "rect": [
+        58,
+        667,
+        111,
+        110
+      ],
+      "expect": "Dreamcatcher x10 on a rounded frame"
+    },
+    {
+      "key": "Cell21",
+      "rect": [
+        172,
+        667,
+        111,
+        110
+      ],
+      "expect": "Windfeather x17 on a rounded frame"
+    },
+    {
+      "key": "Cell22",
+      "rect": [
+        286,
+        667,
+        111,
+        110
+      ],
+      "expect": "Lantern x13 on a rounded frame"
+    },
+    {
+      "key": "Cell23",
+      "rect": [
+        400,
+        667,
+        111,
+        110
+      ],
+      "expect": "Coral x25 on a rounded frame"
+    },
+    {
+      "key": "Cell24",
+      "rect": [
+        514,
+        667,
+        111,
+        110
+      ],
+      "expect": "Shell x21 on a rounded frame"
+    },
+    {
+      "key": "Capacity",
+      "rect": [
+        0,
+        780,
+        648,
+        74
+      ],
+      "expect": "Sort Rarity and 25 / 2,000"
+    },
+    {
+      "key": "Arrow",
+      "rect": [
+        229,
+        798,
+        10,
+        17
+      ],
+      "expect": "Down arrow after rarity"
+    },
+    {
+      "key": "Whale",
+      "rect": [
+        648,
+        101,
+        579,
+        372
+      ],
+      "expect": "Compass with whale, crystal, ring, sky and border"
+    },
+    {
+      "key": "Name",
+      "rect": [
+        648,
+        473,
+        579,
+        105
+      ],
+      "expect": "Skywhale Compass and five stars"
+    },
+    {
+      "key": "Lore",
+      "rect": [
+        648,
+        578,
+        579,
+        185
+      ],
+      "expect": "Five lines ending beyond the horizon"
+    },
+    {
+      "key": "Equip",
+      "rect": [
+        648,
+        763,
+        579,
+        91
+      ],
+      "expect": "Gold star, navy Equip button and trim"
+    },
+    {
+      "key": "Emblem",
+      "rect": [
+        1227,
+        101,
+        445,
+        211
+      ],
+      "expect": "Wings, Traveler Stats and Level 94"
+    },
+    {
+      "key": "Stat00",
+      "rect": [
+        1227,
+        312,
+        445,
+        37
+      ],
+      "expect": "Max HP 42,736 and its icon"
+    },
+    {
+      "key": "Stat01",
+      "rect": [
+        1227,
+        346,
+        445,
+        37
+      ],
+      "expect": "ATK 2,948 and its icon"
+    },
+    {
+      "key": "Stat02",
+      "rect": [
+        1227,
+        380,
+        445,
+        37
+      ],
+      "expect": "DEF 1,112 and its icon"
+    },
+    {
+      "key": "Stat03",
+      "rect": [
+        1227,
+        414,
+        445,
+        37
+      ],
+      "expect": "Elemental Mastery 589 and its icon"
+    },
+    {
+      "key": "Stat04",
+      "rect": [
+        1227,
+        448,
+        445,
+        37
+      ],
+      "expect": "Energy Recharge 165.3% and its icon"
+    },
+    {
+      "key": "Stat05",
+      "rect": [
+        1227,
+        482,
+        445,
+        37
+      ],
+      "expect": "CRIT Rate 72.6% and its icon"
+    },
+    {
+      "key": "Stat06",
+      "rect": [
+        1227,
+        516,
+        445,
+        37
+      ],
+      "expect": "CRIT DMG 198.4% and its icon"
+    },
+    {
+      "key": "Stat07",
+      "rect": [
+        1227,
+        550,
+        445,
+        37
+      ],
+      "expect": "Healing Bonus 0.0% and its icon"
+    },
+    {
+      "key": "Stat08",
+      "rect": [
+        1227,
+        584,
+        445,
+        37
+      ],
+      "expect": "Incoming Healing Bonus 0.0% and its icon"
+    },
+    {
+      "key": "Stat09",
+      "rect": [
+        1227,
+        618,
+        445,
+        37
+      ],
+      "expect": "Elemental DMG Bonus 46.6% and its icon"
+    },
+    {
+      "key": "Stat10",
+      "rect": [
+        1227,
+        652,
+        445,
+        37
+      ],
+      "expect": "Physical DMG Bonus 0.0% and its icon"
+    },
+    {
+      "key": "Stat11",
+      "rect": [
+        1227,
+        686,
+        445,
+        37
+      ],
+      "expect": "Movement SPD 112.0% and its icon"
+    },
+    {
+      "key": "Floral",
+      "rect": [
+        1227,
+        720,
+        445,
+        134
+      ],
+      "expect": "Stats bottom filigree and flowers"
+    },
+    {
+      "key": "Footer",
+      "rect": [
+        0,
+        854,
+        1672,
+        87
+      ],
+      "expect": "Sky, cliffs and six controller prompts"
+    },
+    {
+      "key": "Bar",
+      "rect": [
+        239,
+        874,
+        1200,
+        44
+      ],
+      "expect": "Translucent blue with fading ends",
+      "max_mae": 35
+    },
+    {
+      "key": "GlyphLB",
+      "rect": [
+        313,
+        878,
+        40,
+        37
+      ],
+      "expect": "LB controller glyph",
+      "max_mae": 65
+    },
+    {
+      "key": "LabelLB",
+      "rect": [
+        367,
+        880,
+        144,
+        31
+      ],
+      "expect": "Switch Category"
+    },
+    {
+      "key": "GlyphRB",
+      "rect": [
+        561,
+        878,
+        40,
+        37
+      ],
+      "expect": "RB controller glyph",
+      "max_mae": 65
+    },
+    {
+      "key": "LabelRB",
+      "rect": [
+        615,
+        880,
+        112,
+        31
+      ],
+      "expect": "Switch Panel"
+    },
+    {
+      "key": "GlyphL",
+      "rect": [
+        777,
+        878,
+        40,
+        37
+      ],
+      "expect": "L controller glyph",
+      "max_mae": 65
+    },
+    {
+      "key": "LabelL",
+      "rect": [
+        827,
+        880,
+        43,
+        31
+      ],
+      "expect": "Sort"
+    },
+    {
+      "key": "GlyphRS",
+      "rect": [
+        916,
+        878,
+        40,
+        37
+      ],
+      "expect": "RS controller glyph",
+      "max_mae": 65
+    },
+    {
+      "key": "LabelRS",
+      "rect": [
+        967,
+        880,
+        108,
+        31
+      ],
+      "expect": "Item Details"
+    },
+    {
+      "key": "GlyphA",
+      "rect": [
+        1121,
+        878,
+        40,
+        37
+      ],
+      "expect": "A controller glyph",
+      "max_mae": 40
+    },
+    {
+      "key": "LabelA",
+      "rect": [
+        1170,
+        880,
+        55,
+        31
+      ],
+      "expect": "Equip"
+    },
+    {
+      "key": "GlyphB",
+      "rect": [
+        1274,
+        878,
+        40,
+        37
+      ],
+      "expect": "B controller glyph",
+      "max_mae": 40
+    },
+    {
+      "key": "LabelB",
+      "rect": [
+        1323,
+        880,
+        45,
+        31
+      ],
+      "expect": "Back"
+    }
+  ]
+}
