@@ -1,81 +1,77 @@
 # Mio Game Art
 
-**Turn one reference image into editable game UI. Unity uGUI and Unreal UMG adapters are included.**
+**Give your coding agent a UI image. Get editable game UI in Unity, Unreal or Godot.**
 
-Your AI agent sees pixels. Your engine needs a hierarchy, local coordinates and scaling rules. Mio Game Art helps the agent split artwork into layers and place them in native components you can edit. No HTML mockup required.
+A screenshot tells an agent where an icon appears on screen. The editor needs to know where it belongs inside a slot, inside a grid, inside a canvas. Mio Game Art gives the agent a way to measure the image, separate the artwork and place the pieces through native editor tools. You can skip the HTML mockup.
 
-[Unity demo](https://mineant.github.io/mio-game-art/#demo) · [Unreal demo](https://mineant.github.io/mio-game-art/?engine=unreal#demo) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
+[Compare all three engines](https://mineant.github.io/mio-game-art/) · [Install](#install) · [Engine support](#engine-support) · [繁體中文](README.zh-Hant.md)
 
-| Unity · uGUI | Unreal · UMG |
-|:---:|:---:|
-| [![A fantasy inventory concept becomes editable Unity uGUI objects. The Inspector shows a potion stack being removed, replaced with crystals, and restored.](docs/elowen/editor.gif)](https://mineant.github.io/mio-game-art/#demo) | [![A reference inventory becomes an editable Unreal Widget Blueprint. The potion stack changes in play.](docs/elowen/unreal.gif)](https://mineant.github.io/mio-game-art/?engine=unreal#demo) |
+[![Elowen’s inventory concept becomes editable UI. The editor recordings show a potion being removed, replaced and restored in three engines.](docs/elowen/engines.gif)](https://mineant.github.io/mio-game-art/#demo)
 
-## What stays editable?
+Watch the editor walkthrough for [Unity](https://mineant.github.io/mio-game-art/?engine=unity#demo), [Unreal](https://mineant.github.io/mio-game-art/?engine=unreal#demo) or [Godot](https://mineant.github.io/mio-game-art/?engine=godot#demo).
 
-Both demos use the same artwork and measured rectangles. In Unity, select the slot prefab in the Inspector. In Unreal, select the image or count in the Widget Blueprint Designer. Each demo uses project code to change the item while keeping the frame and neighboring gem in place.
+## Try the empty slot test
 
-| Six potions | Empty slot | Twelve amethysts |
-|:---:|:---:|:---:|
-| ![Potion with a count of six](docs/elowen/filled.png) | ![Empty frame with no count](docs/elowen/empty.png) | ![Amethyst with a count of twelve](docs/elowen/replaced.png) |
+[![Skywhale Compass in Unity uGUI. The top row holds a compass, a feather and a frost lotus.](docs/skywhale/unity-filled.webp)](https://mineant.github.io/mio-game-art/#test)
 
-Compare the [original concept](docs/elowen/concept.png), [Unity render](docs/elowen/unity.png) and [Unreal capture](docs/elowen/unreal.png). [Switch engines and test each state](https://mineant.github.io/mio-game-art/?engine=unreal#elowen).
+[Remove the feather](https://mineant.github.io/mio-game-art/#test) in the second slot. Its icon and quantity disappear. The frame and the other 24 slots stay put. Replace it with ember shards, then restore it.
 
-## How the agent builds the scene
+We built this inventory from [one generated concept](docs/skywhale/concept.webp) using a clean panel sheet, a transparent item atlas and 202 layout nodes. Each engine rendered all four states at 1672 × 941. In every build, only the tested slot changed and the restored frame matched its own starting frame pixel for pixel.
 
-1. **Identify the parts.** The agent marks the panel, a sample slot, and the grid spacing. [Layout scripts](ui/decomposition.md) calculate the remaining rectangles in screen pixels.
-2. **Separate the artwork.** The [hybrid workflow](ui/hybrid.md) reuses clean assets and crops isolated details. The agent can use ImageGen to redraw obscured layers, such as the empty slot behind an item.
-3. **Place the objects.** The [Unity adapter](ui/references/unity.md) maps screen rectangles to RectTransforms. The [Unreal adapter](ui/references/unreal.md) turns the same rectangles into Canvas Panel slots in a new Widget Blueprint.
-4. **Wire and verify.** The agent connects interactions with project code, reopens the saved UI and checks the rendered result at different sizes.
+| Native render | Empty | Replaced |
+| --- | --- | --- |
+| [Unity uGUI](docs/skywhale/unity-filled.webp) | [Empty slot](docs/skywhale/unity-empty.webp) | [Ember shards](docs/skywhale/unity-replaced.webp) |
+| [Unreal UMG](docs/skywhale/unreal-filled.webp) | [Empty slot](docs/skywhale/unreal-empty.webp) | [Ember shards](docs/skywhale/unreal-replaced.webp) |
+| [Godot Control](docs/skywhale/godot-filled.webp) | [Empty slot](docs/skywhale/godot-empty.webp) | [Ember shards](docs/skywhale/godot-replaced.webp) |
 
-## Engine support
-
-| Target | What's available |
-|---|---|
-| Unity uGUI | Bundled [Editor adapter](ui/references/unity.md), tested on Unity 2022.3.62f3c1. It places existing objects and creates groups and single-sprite Images on an active **Screen Space Overlay** Canvas on the primary display. |
-| Unreal UMG | Bundled [editor plugin](ui/references/unreal.md), tested on Unreal 5.9.0 for Windows in two C++ projects. Creates new Widget Blueprints with a canvas that scales to fit. Existing assets stay untouched. |
-| Godot and other engines | Artwork and screen rectangles are portable. If the engine exposes suitable tools, your agent can [write and test a native adapter](ui/references/author-adapter.md). These targets need separate verification. |
-| Web games | Use the [browser workflow](playbooks/selected-screen-verification.md) in the existing project. |
+The examples include custom slot logic. Equip, sorting and category tabs are visual examples. The decorative panels and whale are painted art. The skill helps an agent build your UI. You supply project rules, gameplay data and bindings.
 
 ## Install
 
-For Codex, run this in your project root. For a personal install, use `~/.agents/skills/mio-game-art` as the destination instead.
+For Codex, run this in your project root. For a personal install, use ~/.agents/skills/mio-game-art as the destination.
 
-```sh
+~~~sh
 git clone https://github.com/Mineant/mio-game-art.git .agents/skills/mio-game-art
-```
+~~~
 
-For Unreal, the agent [installs and builds the included editor plugin](ui/references/unreal.md) with your project's C++ toolchain. No Unreal MCP server is required.
+Check the [engine setup](#engine-support), start a new session and attach artwork you have permission to use. Try this prompt.
 
-The Unity command-line bridge runs Editor code through a local Funplay MCP connection. [Check the project and port](ui/references/unity.md), back up the scene, and review the placement plan before applying it.
+~~~text
+$mio-game-art Detect the UI system in this project. Rebuild the attached inventory
+in a new scene or widget. Keep the current screen untouched. Show the placement
+plan first. Build one slot with a separate frame, icon and count. Remove its item
+and restore it. Check the result in the engine before making the full grid.
+~~~
 
-Start a new session and attach an image you have permission to use. Try this prompt in your preferred language.
+## Engine support
 
-```text
-$mio-game-art Detect this project's UI system. Rebuild the inventory in a new Unity uGUI scene or Unreal UMG Widget Blueprint, whichever matches.
-Leave out the background. Show the placement plan before applying it.
-Build one slot and test removing, replacing, and restoring its item.
-Check the frame and neighboring slots after building the grid.
-```
+All three adapters ship with the skill. The target editor and its prerequisites must be available locally.
 
-## Requirements
+| Setup | What the bundled adapter does | Tested environment |
+| --- | --- | --- |
+| [Unity uGUI](ui/references/unity.md) | Positions objects and creates groups and single-sprite Images on an active Screen Space Overlay Canvas on the primary display. The CLI uses Funplay MCP. Additional Editor code can wire text, atlas regions and buttons. | Unity 2022.3.62f3c1 |
+| [Unreal UMG](ui/references/unreal.md) | Builds new Widget Blueprints with a scale-to-fit canvas. The included editor plugin needs a Windows C++ project, a compatible compiler and Python 3. | Unreal 5.9.0 |
+| [Godot Control](ui/references/godot.md) | Creates a new .tscn scene with native controls using the Godot editor CLI and GDScript. | Godot 4.7.1 on Windows |
 
-Use an agent that supports [SKILL.md](SKILL.md) and keep the skill folder intact. The guides are in Traditional Chinese. Generation requires ImageGen access through your agent. Bring your own project and assets.
+For another engine, the agent can [write and verify an adapter](ui/references/author-adapter.md) if editor APIs allow it. For web games, use the [browser workflow](playbooks/selected-screen-verification.md).
 
-For the Python helpers, use a Python 3.11 virtual environment. Run these commands in the skill folder.
+## How it works
 
-```sh
+1. [Separate the layers](ui/decomposition.md). Keep clean assets and regenerate obscured surfaces with ImageGen when needed. Preserve text as labels.
+2. [Measure the layout](ui/references/concept.md). Record rectangles in source pixels and keep trim offsets so transparent padding does not shift an icon.
+3. [Apply and verify](ui/adapter.md). Convert the plan to local coordinates, read the saved objects back and compare an actual render. Check other aspect ratios and input behavior in your project.
+
+Use an agent that reads [SKILL.md](SKILL.md). Many guides use Traditional Chinese. Generating new art requires ImageGen access. For the optional Python helpers, use a Python 3.11 virtual environment in the skill folder.
+
+~~~sh
 python -m pip install -r requirements.txt
 python -m unittest discover -s ui/scripts
 python -m unittest discover -s tests
 python ui/scripts/concept.py --help
-```
+~~~
 
-Pillow handles image inspection and crop records. OpenCV and NumPy support reference matching. The optional [static HTML comparison](playbooks/static-html.md) also needs `python -m pip install playwright` and `python -m playwright install chromium`.
+[Offline tests](https://github.com/Mineant/mio-game-art/actions/workflows/test.yml) cover the helpers and distribution. [Report an issue](https://github.com/Mineant/mio-game-art/issues) with your engine version and reproduction steps. Remove private paths and assets first.
 
-[Layout tests](https://github.com/Mineant/mio-game-art/actions/workflows/test.yml) cover the offline helpers and distribution. Verify the scene separately in your engine.
-
-## More art workflows
+## Other art workflows
 
 [Art review](playbooks/visual-audit.md) · [Isolated assets](playbooks/isolated-assets.md) · [Character portraits](playbooks/character-portrait.md) · [Narrative CG](playbooks/narrative-cg.md) · [Unity VFX](playbooks/vfx-workflows.md)
-
-[Report a problem](https://github.com/Mineant/mio-game-art/issues) with the target UI system, version, steps, and expected result. Remove private project paths, credentials, and unpublished artwork before posting.

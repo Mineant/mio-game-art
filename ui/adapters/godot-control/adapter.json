@@ -1,0 +1,15 @@
+{
+  "contract": 1,
+  "id": "godot-control",
+  "target": {"engine": "Godot", "ui": "Control", "testedVersions": ["4.7.1"]},
+  "entry": "adapter.gd",
+  "core": "adapter.gd",
+  "transport": "Godot command line with GDScript",
+  "verified": ["probe", "plan", "create", "apply", "save", "inspect", "verify"],
+  "limits": [
+    "New scene at project root. Existing output is read back only.",
+    "Fixed top-left rectangles. Project owns scaling, input and logic.",
+    "Tested on Windows with Godot 4.7.1."
+  ],
+  "evidence": ["../../references/godot.md"]
+}

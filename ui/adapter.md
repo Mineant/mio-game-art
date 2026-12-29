@@ -17,6 +17,7 @@
 | 已有相容且能完成工作的工具 | 直接沿用。僅需讀取時不要建寫入層。 |
 | Unity uGUI | 讀 [Unity 操作說明](references/unity.md) 並探測[內建轉接器](adapters/unity-ugui/adapter.json)。主顯示器 Overlay 優先用它批次處理矩形。其他模式逐項判斷。 |
 | Unreal UMG | 依[Unreal 操作說明](references/unreal.md)探測[內建轉接器](adapters/unreal-umg/adapter.json)。支援 Win64 的 UE 5.9 C++ 專案新建 Widget Blueprint。編輯既有資產需另查工具。 |
+| Godot Control | 依[Godot 操作說明](references/godot.md)探測[內建轉接器](adapters/godot-control/adapter.json)，以原始畫面矩形製作新的 .tscn 場景。 |
 | 平台名稱陌生或沒有相容層，但可確認目標與 API | 在已委託實作的範圍內，自行依[製作指南](references/author-adapter.md)建立、測試及登記缺少的能力，通過後接回原任務。 |
 | 目標明確但連線離線或權限缺少 | 查既有連線、原生工具與離線可驗部分。未接通不等於缺轉接器。標記尚未驗證的能力。 |
 | 多個目的地皆合理、專案身分衝突或只有一張圖 | 先查入口與上下文，必要時只問缺少的目標資訊。可先整理圖上矩形，不猜寫入目的地。 |

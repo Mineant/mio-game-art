@@ -37,7 +37,8 @@ description: "Cross-platform game art direction, style review, sprites, CG, VFX,
 - 建立、修改、移植可操作畫面時，依[UI 工作流程](playbooks/ui-workflow.md)預設採用[跨平台混合製作](ui/hybrid.md)。截圖用來定位，優先沿用乾淨原件，缺損或混層的美術用 ImageGen 拆製。動態內容由目標平台獨立呈現，先驗清空與替換再量產。有截圖或選稿先由代理[拆解元件](ui/decomposition.md)，再用[內建定位與轉接工具](ui/adapter.md)預演、組裝、回讀。目的地是原生 UI 時直接在該平台製作，不需先建立 HTML。
 - 只要求拆解、素材、概念或評審時停在指定交付物。只要求座標或轉接器時直接讀[定位工具](ui/adapter.md)，不用重做美術。
 - **Unreal** 確認 UMG 與版本後，依[Unreal 操作說明](ui/references/unreal.md)使用內建 Editor 外掛建立新的 Widget Blueprint。已有介面、Slate 或不相容版本先查原生專案工具。
-- **Godot 或其他引擎** 先重用專案現有能力。若缺少相容介面且可確認 API，依[轉換層指南](ui/references/author-adapter.md)在委託範圍內補齊並實測。
+- **Godot** 目標為 Control 時，依[Godot 操作說明](ui/references/godot.md)使用內建 GDScript 產生新的可編輯場景，交由專案負責縮放和輸入。
+- **其他引擎** 先重用專案現有能力。若缺少相容介面且可確認 API，依[轉換層指南](ui/references/author-adapter.md)在委託範圍內補齊並實測。
 - **現行 HTML 遊戲**需要改動時在原遊戲改，從玩家入口按[瀏覽器操作驗收](playbooks/selected-screen-verification.md#可操作的-html-試稿)重玩。使用實際輸入和音軌。只有明確指定定格還原時才用[靜態 HTML](playbooks/static-html.md)。
 - **Unity** 用 [Unity 試玩流程](playbooks/unity-iteration.md)在同一段 Play 中重播，核對 Game View 和實際狀態。優先沿用可用的 Hot Reload。
 

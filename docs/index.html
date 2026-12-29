@@ -2,107 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mio Game Art · Build editable UI in Unity and Unreal</title>
-<meta name="description" content="Give your AI coding agent a screenshot. Built-in adapters map the artwork to native Unity uGUI objects or Unreal UMG widgets you can edit in your project.">
-<link rel="icon" href="flask.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mio Game Art · Editable UI for Unity, Unreal and Godot</title>
+<meta name="description" content="Give your coding agent an inventory concept. Get editable UI in Unity uGUI, Unreal UMG or Godot Control. Compare three native builds and inspect a slot change.">
+<meta property="og:image" content="https://mineant.github.io/mio-game-art/skywhale/unity-filled.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
 </head>
 <body>
-<header>
-  <a href="./" class="brand"><img src="flask.svg" width="34" height="34" alt="">Mio Game Art</a>
-  <nav><a href="#install">Install</a><a href="https://github.com/Mineant/mio-game-art">GitHub ↗</a></nav>
-</header>
+<header><a class="brand" href="./"><span>✦</span> Mio Game Art</a><nav><a href="#demo">Editor demo</a><a href="#install">Install</a><a href="https://github.com/Mineant/mio-game-art">GitHub ↗</a></nav></header>
 <main>
-<section class="intro">
-  <div class="pitch">
-    <small>Skill for AI coding agents</small>
-    <h1>Turn a screenshot into <em>editable</em> game UI.</h1>
-    <p>Your agent sees pixels. Your engine needs positions relative to a parent. Mio Game Art separates the artwork and places each piece with built-in adapters for <strong>Unity uGUI</strong> and <strong>Unreal UMG</strong>.</p>
-    <div class="actions"><a class="primary" href="#install">Install the skill</a><a href="#elowen">Compare the result ↓</a></div>
-  </div>
-  <div id="demo">
-    <div class="engines" role="group" aria-label="Demo engine">
-      <button data-engine="unity" aria-pressed="true">Unity uGUI</button>
-      <button data-engine="unreal" aria-pressed="false">Unreal UMG</button>
-    </div>
-    <figure>
-      <video controls muted playsinline preload="none" width="1280" height="720" poster="elowen/editor.jpg" src="elowen/editor.mp4" aria-label="Rebuilding Elowen’s inventory in Unity" aria-describedby="description"></video>
-      <figcaption><span id="video-label">Unity Editor · Silent</span> <a href="elowen/editor.mp4">Open video ↗</a></figcaption>
-      <p hidden id="description">The agent rebuilds the ranger’s satchel from a reference image. The first slot’s icon and quantity change independently of its frame. Compare the original concept with the game captures below.</p>
-    </figure>
-  </div>
+<section id="showcase">
+<div class="intro"><div class="kicker">An art skill for coding agents</div>
+<h1>One concept. <em>Three engines.</em></h1>
+<p>Turn a UI image into editable objects in Unity, Unreal or Godot. <br>Your agent separates the artwork. The adapter places each piece in the engine.</p></div>
+<div class="switch" aria-label="Compare the concept with engine captures" role="group">
+<button data-mode="concept">Concept</button><button data-mode="unity" aria-pressed="true">Unity</button><button data-mode="unreal">Unreal</button><button data-mode="godot">Godot</button>
+</div>
+<figure>
+<a id="full" href="skywhale/unity-filled.webp" target="_blank" rel="noopener"><img id="shot" width="1672" height="941" src="skywhale/unity-filled.webp" alt="Skywhale Compass inventory rebuilt in Unity uGUI"></a>
+<figcaption><span id="source" aria-live="polite">Unity uGUI · 1672 × 941</span><a href="#test">Try the slot test ↓</a></figcaption>
+</figure>
 </section>
-
-<section class="flow" aria-label="How the skill works">
-  <div><small>01 &nbsp; / &nbsp; Reference</small><h2>Separate the layers</h2>
-    <p>Your agent marks each element in screen pixels. It keeps clean artwork and can use ImageGen to redraw parts hidden behind items.</p></div>
-  <div><small>02 &nbsp; / &nbsp; Engine adapter</small><h2>Place native objects</h2>
-    <p>The adapter converts screen rectangles into Unity RectTransforms or Unreal Canvas Panel slots. No HTML mockup required.</p></div>
-  <div><small>03 &nbsp; / &nbsp; Verification</small><h2>Test it in the engine</h2>
-    <p>Compare the rendered layout with the reference. Clear one slot and check for leftover pixels, a missing frame or a change in the next slot.</p></div>
+<section class="proof" id="test">
+<div><div class="kicker">The empty slot test</div>
+<h2>Take out the feather.</h2>
+<p>Watch the second slot in the top row. The icon and quantity disappear together. The frame stays put. Restoring the stack returned every pixel to its starting value in all three builds.</p>
+<div class="actions"><button id="cycle">Remove feather</button><button id="reset">Reset</button></div></div>
+<div><div class="zoom" role="img" aria-label="Close-up of the first three slots"></div><small id="state" aria-live="polite"></small></div>
 </section>
-
-<section id="elowen">
-  <small>One concept &nbsp; / &nbsp; Two engines</small>
-  <div class="case-title">
-    <h2>Elowen’s satchel</h2>
-    <div class="engines" role="group" aria-label="Comparison engine">
-      <button data-engine="unity" aria-pressed="true">Unity uGUI</button>
-      <button data-engine="unreal" aria-pressed="false">Unreal UMG</button>
-    </div>
-  </div>
-  <p class="lead">The same artwork and layout drive 24 inventory slots and six equipment slots in both engines. Switch engines to compare the results or open either image at full size.</p>
-  <div class="comparison">
-    <figure><a href="elowen/concept.png"><img loading="lazy" src="elowen/concept.png" width="1672" height="941" alt="Elowen and her satchel against a mountain valley."></a><figcaption>Original concept <span>ImageGen</span></figcaption></figure>
-    <figure id="result"><a href="elowen/unity.png"><img loading="lazy" src="elowen/unity.png" width="1672" height="941" alt="The ranger, equipment, inventory grid and hotbar in Unity."></a><figcaption>Rebuilt UI <span>Unity uGUI</span></figcaption></figure>
-  </div>
-  <div class="experiment">
-    <div><small>Test the first slot</small><h3>Remove the potion stack</h3>
-      <p>Switch between game captures. Watch the icon and count disappear. The gold frame and the blue gem next to it stay in place.</p>
-      <div class="controls" role="group" aria-label="Inventory captures">
-        <button data-state="filled" aria-pressed="true">Restore</button>
-        <button data-state="empty" aria-pressed="false">Remove</button>
-        <button data-state="replaced" aria-pressed="false">Replace</button>
-      </div>
-    </div>
-    <figure id="states">
-      <img loading="lazy" width="964" height="500" src="elowen/filled.png" alt="Six red potions in the first slot." data-shot="filled">
-      <img loading="lazy" width="964" height="500" src="elowen/empty.png" alt="The first slot has an empty frame and no number." data-shot="empty" hidden>
-      <img loading="lazy" width="964" height="500" src="elowen/replaced.png" alt="Twelve amethyst crystals in the first slot." data-shot="replaced" hidden>
-      <figcaption aria-live="polite">Six potions <span>Unity capture</span></figcaption>
-    </figure>
-  </div>
-  <details><summary>What did the agent build?</summary>
-    <p><strong>Unity.</strong> The adapter placed the objects. Project scripts added a shared slot prefab, text, the capacity bar and item controls. The video combines a layout illustration with cropped Unity Editor captures from a scripted rebuild.</p>
-    <p><strong>Unreal.</strong> The editor plugin created a Widget Blueprint with separate images, text and a progress bar. The project handles item changes. The video shows separate image and text selections in Unreal Designer, followed by scripted clicks in the running game.</p>
-    <p>ImageGen supplied the empty panel, ranger, equipment and item sprites, so some details differ from the concept. The agent cropped the empty slot frame, hotbar icons and ornaments directly from the original design.</p>
-    <p>After reopening the Unity scene, we checked the sizes of 78 objects and the local positions of their nested elements against the placement plan. All passed within 0.1 reference pixel. This measures layout accuracy. Redrawn artwork can still differ.</p>
-    <p>Unreal reopened all 206 planned widgets. We checked visible widget bounds at 1672 × 941 and 1280 × 800. All were within one pixel of the plan. We also built the plugin in a second C++ project without Elowen assets.</p>
-  </details>
+<p class="note">These controls switch between engine captures. The demo wires item changes only. Equip, sorting and category tabs are visual examples. The whale illustration and ornamental frames are painted artwork.</p>
+<section id="demo">
+<div class="kicker">Inside the editor</div><h2>What can you actually edit?</h2>
+<p>In this second inventory, Elowen’s Satchel, follow a potion from the concept into the hierarchy. Its image, count and slot are separate objects.</p>
+<div class="switch" role="group" aria-label="Choose an editor recording"><button data-engine="unity">Unity</button><button data-engine="unreal">Unreal</button><button data-engine="godot">Godot</button></div>
+<video controls playsinline muted preload="none" aria-label="Captioned editor walkthrough" poster="elowen/editor.jpg" src="elowen/editor.mp4"></video>
+<div class="links"><a href="elowen/concept.png">Original concept ↗</a><a id="native" href="elowen/unity.png">Unity capture ↗</a><a id="guide" href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/unity.md">Unity setup ↗</a></div>
+<details><summary>Compare the potion slot</summary>
+<div class="steps" id="potion"></div></details>
 </section>
-
-<section class="split">
-  <div><small>Platform support</small><h2>What runs in your engine?</h2></div>
-  <div>
-    <h3>Unity uGUI</h3>
-    <p>The <a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/unity.md">included adapter</a> targets active Screen Space Overlay canvases on the primary display. We tested it in Unity 2022.3.</p>
-    <h3>Unreal UMG</h3>
-    <p>In an Unreal 5.9 C++ project on Win64, your agent builds the <a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/unreal.md">included editor plugin</a>. It creates a new Widget Blueprint with a fixed canvas that scales to fit the viewport. Existing Blueprints stay untouched. Your project supplies the interactions.</p>
-    <h3>Godot and other engines</h3>
-    <p>Reuse the artwork and screen rectangles. If your engine exposes the necessary APIs, your agent can <a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/author-adapter.md">write and test an adapter</a>. Unity and Unreal adapters come with the skill. Other engines need separate testing.</p>
-  </div>
+<section id="how"><div class="kicker">How placement works</div><h2>From pixels to a hierarchy</h2>
+<div class="steps">
+<div><h3>01 &nbsp; Separate</h3><p>The agent measures the reference, keeps clean assets and regenerates artwork hidden behind items. Text becomes labels.</p></div>
+<div><h3>02 &nbsp; Place</h3><p>A screenshot gives screen coordinates. A child object needs coordinates relative to its parent. The adapter handles that conversion using the target canvas.</p></div>
+<div><h3>03 &nbsp; Check</h3><p>The agent reads the objects back, compares the render with the reference and tests a change. You can adjust the result in your editor.</p></div>
+</div></section>
+<section id="install"><div class="kicker">Get started</div><h2>Try one slot in your project.</h2>
+<p>Run this in the project root for Codex. Start a fresh session, attach artwork you can use and paste the prompt below.</p>
+<pre><code>git clone https://github.com/Mineant/mio-game-art.git .agents/skills/mio-game-art</code></pre>
+<blockquote>$mio-game-art Detect my UI system. Rebuild this inventory in a new scene or widget. Show me the placement plan first. Make one slot, remove its item and restore it. Verify the frame before building the grid.</blockquote>
+<p>Choose your engine for setup and tested limits. Image generation requires access through your agent.</p>
+<ul>
+<li><a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/unity.md">Unity uGUI ↗</a> Screen Space Overlay Canvas · Unity 2022.3 · Funplay MCP for the CLI</li>
+<li><a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/unreal.md">Unreal UMG ↗</a> New Widget Blueprint · Unreal 5.9 · Windows C++ editor plugin</li>
+<li><a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/godot.md">Godot Control ↗</a> New scene · Godot 4.7.1 · GDScript via the editor CLI</li>
+</ul>
+<p>Using a different engine? An agent can <a href="https://github.com/Mineant/mio-game-art/blob/main/ui/references/author-adapter.md">write and test an adapter</a> if the editor exposes the tools it needs.</p>
 </section>
-
-<section id="install">
-  <small>Get started &nbsp; / &nbsp; Codex</small><h2>Build one slot first</h2>
-  <p>Run this command in your project root. Skip it if you already installed the skill.</p>
-  <div class="command"><code id="cmd">git clone https://github.com/Mineant/mio-game-art.git .agents/skills/mio-game-art</code><button id="copy" aria-live="polite">Copy</button></div>
-  <p>The Python helpers need <a href="https://github.com/Mineant/mio-game-art#requirements">dependencies</a>. Unity uses a running Funplay MCP connection. Unreal needs a C++ toolchain to build the plugin. Start a new agent session, attach a reference and try this prompt.</p>
-  <blockquote>$mio-game-art Rebuild one inventory slot from this image in <span id="destination">a new Unity uGUI scene</span>. Show me the placement plan first. Then show the slot filled, empty and restored before building the grid.</blockquote>
-  <p>For other art tasks, try <a href="https://github.com/Mineant/mio-game-art/blob/main/playbooks/visual-audit.md">HUD reviews</a>, <a href="https://github.com/Mineant/mio-game-art/blob/main/playbooks/isolated-assets.md">sprite cleanup</a> or <a href="https://github.com/Mineant/mio-game-art/blob/main/playbooks/character-portrait.md">character portraits</a>. The guides use Traditional Chinese. Ask in your preferred language.</p>
-</section>
-</main>
-<footer>Mineant <a href="https://github.com/Mineant/mio-game-art/issues">Report an issue ↗</a></footer>
-<script src="demo.js?v=4"></script>
+</main><footer>✦ &nbsp; Mio Game Art <a href="https://github.com/Mineant/mio-game-art/blob/main/README.zh-Hant.md">繁體中文 ↗</a></footer>
 </body></html>
